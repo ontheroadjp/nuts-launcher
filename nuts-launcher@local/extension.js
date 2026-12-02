@@ -87,6 +87,17 @@ function groupDigits(value) {
         number.replace(/^\d+/, integer => integer.replace(/\B(?=(\d{3})+(?!\d))/g, ',')));
 }
 
+function spaceExpression(expression) {
+    const tokens = expression.match(/(?:\d+(?:\.\d*)?|\.\d+)|[()+×÷-]/g) ?? [];
+    let output = '';
+    for (let i = 0; i < tokens.length; i++) {
+        const token = tokens[i];
+        const binary = /[+×÷-]/.test(token) && i > 0 && /[\d.)]/.test(tokens[i - 1]);
+        output += binary ? ` ${token} ` : token;
+    }
+    return output;
+}
+
 export default class NutsLauncherExtension extends Extension {
     enable() {
         this._config = new Config();
@@ -652,7 +663,7 @@ export default class NutsLauncherExtension extends Extension {
     _buildSearchResults(query, urlItem) {
         if (query.startsWith('=') && !this._urlMode && !this._webSearchMode && !this._amazonSearchMode && !this._youtubeSearchMode && !this._githubSearchMode && !this._dockerSearchMode) {
             const results = [];
-            const expression = query.slice(1);
+            const expression = query.slice(1).trimStart();
             const result = calculate(expression);
             if (result !== null) {
                 const grouped = /e/i.test(result) ? result : groupDigits(result);
@@ -661,10 +672,11 @@ export default class NutsLauncherExtension extends Extension {
                 const equation = `${displayQuery}=${result}`;
                 const groupedEquation = `${groupDigits(displayQuery)}=${grouped}`;
                 values.push(equation);
+                values.push(`${spaceExpression(displayQuery)} = ${result}`);
                 if (groupedEquation !== equation)
                     values.push(groupedEquation);
                 for (const value of values.reverse()) {
-                    results.unshift({ displayName: value.includes('=') ? value : `= ${value}`, icon: Gio.ThemedIcon.new('accessories-calculator-symbolic'),
+                    results.unshift({ displayName: value, icon: Gio.ThemedIcon.new('accessories-calculator-symbolic'),
                         activate: () => St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, value) });
                 }
             }
