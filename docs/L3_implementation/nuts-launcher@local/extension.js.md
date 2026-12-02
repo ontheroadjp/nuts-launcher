@@ -57,6 +57,8 @@ disable()
 
 UI は `St.BoxLayout` の root、`St.Entry`、結果一覧用 `St.BoxLayout` で構成する。検索入力の `text-changed` とキー操作の `key-press-event` は entry の `ClutterText` に接続する。
 
+root には設定されたテーマに応じて `nuts-launcher-dark` または `nuts-launcher-light` クラスを付ける。設定は有効化時に読み込むため、切り替えには拡張の再有効化が必要。根拠コード: `nuts-launcher@local/extension.js:91-92`, `nuts-launcher@local/extension.js:278-283`。
+
 root の `captured-event` はボタン押下の座標を root の表示領域と比較する。外側なら `_hide()` で閉じて modal grab を解放し、内側ならイベントを通常どおり伝播する。handler は root の破棄時に解放される。
 
 キー操作は entry の `key-press-event` に限定し、global stage の `captured-event` は使わない。global stage handler は cleanup 失敗時に Shell 全体へ残るリスクがあるため。

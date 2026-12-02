@@ -10,6 +10,8 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 表示ごとのアプリ一覧の更新、取り外し不可のドライブの表示、操作時の可否確認および開始時・完了時のエラー処理も検証する。
 
+テーマ設定の既定値、無効値、既存設定の保持、およびライト／ダークの root クラス適用を検証する。根拠コード: `tests/test_launcher.cjs:78-94`, `tests/test_launcher.cjs:704-753`。
+
 根拠コード: `tests/test_launcher.cjs:1-54`, `tests/test_launcher.cjs:400-455`
 
 ## 注意事項
