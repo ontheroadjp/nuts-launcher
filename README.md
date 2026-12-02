@@ -6,7 +6,7 @@ Nuts Launcher is a GNOME Shell extension for launching applications, searching t
 
 - **Launch applications:** Search by part of an application name or desktop ID. Already-running applications are activated.
 - **Search the web:** Search Google, Amazon, YouTube, GitHub, or Docker Hub from the launcher, or enter a dedicated search mode.
-- **Calculate:** Enter an arithmetic expression to see results and copy a selected result or equation.
+- **Calculate:** Enter `=` followed by an arithmetic expression to see results and copy a selected result or equation.
 - **Open URLs:** Open HTTP and HTTPS addresses in your browser. In Open URL mode, HTTPS is assumed when the scheme is omitted.
 - **Control the system:** Search for Suspend, Log Out, Shut Down, or Restart.
 - **Eject drives:** Search for removable, ejectable, or stoppable drives with visible mounts and safely remove them.
@@ -38,7 +38,7 @@ Switching the input method to US requires the separate FepSwitcher extension. Th
 
 Select Web Search, Amazon Search, YouTube Search, GitHub Search, or Docker Hub Search after typing a query to search for it. Select Open URL to open the input as an address; HTTPS is assumed when the scheme is omitted. Selecting an item with a query matching its name or configured keyword opens its dedicated input mode. Matching results are ranked by exact match, prefix match, then substring match.
 
-Enter an expression such as `1234*2` to calculate it. Select a result or equation to copy it; comma-separated variants appear when applicable.
+Enter `=` to switch to calculation mode, then type an expression such as `=1234*2`. Only calculation results are shown; incomplete or invalid expressions show no results. Select a result or equation to copy it; comma-separated variants appear when applicable. Without the leading `=`, the input is treated as a search.
 
 ## Developer information
 

@@ -650,6 +650,26 @@ export default class NutsLauncherExtension extends Extension {
     }
 
     _buildSearchResults(query, urlItem) {
+        if (query.startsWith('=') && !this._urlMode && !this._webSearchMode && !this._amazonSearchMode && !this._youtubeSearchMode && !this._githubSearchMode && !this._dockerSearchMode) {
+            const results = [];
+            const expression = query.slice(1);
+            const result = calculate(expression);
+            if (result !== null) {
+                const grouped = /e/i.test(result) ? result : groupDigits(result);
+                const values = grouped === result ? [result] : [result, grouped];
+                const displayQuery = expression.replace(/\*/g, '×').replace(/\//g, '÷');
+                const equation = `${displayQuery}=${result}`;
+                const groupedEquation = `${groupDigits(displayQuery)}=${grouped}`;
+                values.push(equation);
+                if (groupedEquation !== equation)
+                    values.push(groupedEquation);
+                for (const value of values.reverse()) {
+                    results.unshift({ displayName: value.includes('=') ? value : `= ${value}`, icon: Gio.ThemedIcon.new('accessories-calculator-symbolic'),
+                        activate: () => St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, value) });
+                }
+            }
+            return results;
+        }
         const lq = query.toLowerCase();
         const maxResults = this._config.maxResults;
         const systemItems = [...this._forceQuitItems, ...this._ejectItems, ...this._systemItems];
@@ -710,25 +730,6 @@ export default class NutsLauncherExtension extends Extension {
             if (results.length === maxResults)
                 results.splice(results.findLastIndex(item => ![this._webSearchItem, this._amazonSearchItem, this._youtubeSearchItem, this._githubSearchItem, this._dockerSearchItem, this._openUrlItem].includes(item)), 1);
             results.unshift(urlItem);
-        }
-        if (!this._urlMode && !this._webSearchMode && !this._amazonSearchMode && !this._youtubeSearchMode && !this._githubSearchMode && !this._dockerSearchMode) {
-            const result = calculate(query);
-            if (result !== null) {
-                const grouped = /e/i.test(result) ? result : groupDigits(result);
-                const values = grouped === result ? [result] : [result, grouped];
-                const displayQuery = query.replace(/\*/g, '×').replace(/\//g, '÷');
-                const equation = `${displayQuery}=${result}`;
-                const groupedEquation = `${groupDigits(displayQuery)}=${grouped}`;
-                values.push(equation);
-                if (groupedEquation !== equation)
-                    values.push(groupedEquation);
-                for (const value of values.reverse()) {
-                    if (results.length === maxResults)
-                        results.splice(results.findLastIndex(item => ![this._webSearchItem, this._amazonSearchItem, this._youtubeSearchItem, this._githubSearchItem, this._dockerSearchItem, this._openUrlItem].includes(item)), 1);
-                    results.unshift({ displayName: value.includes('=') ? value : `= ${value}`, icon: Gio.ThemedIcon.new('accessories-calculator-symbolic'),
-                        activate: () => St.Clipboard.get_default().set_text(St.ClipboardType.CLIPBOARD, value) });
-                }
-            }
         }
         return results;
     }
