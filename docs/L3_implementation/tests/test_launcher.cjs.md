@@ -20,7 +20,8 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 ## 変更履歴（git log より自動生成）
 
-- e42a0ef fix(#59): refresh apps and harden drive removal
+- be1920b feat(#61): add flat light and dark launcher themes
+- 62edb8f fix(#59): refresh apps and harden drive removal (#60)
 - d3c5a4c test: cover ctrl enter application launch
 - c87ec92 fix: handle ctrl enter for new windows
 - f67f578 feat(#57): add GitHub and Docker Hub search (#58)
@@ -29,4 +30,3 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 - f0c6ba4 feat(#47): add persistent configuration foundation (#52)
 - f4f87cc fix(#50): rank results and improve open URL action (#51)
 - 63fedb0 feat(#41): add YouTube search (#42)
-- ffbd738 feat(#39): add Amazon search (#40)

@@ -22,6 +22,7 @@
 
 ## 変更履歴（git log より自動生成）
 
-- fad84ac feat(#57): add GitHub and Docker Hub search
+- be1920b feat(#61): add flat light and dark launcher themes
+- f67f578 feat(#57): add GitHub and Docker Hub search (#58)
 - 63073b4 feat(#53): manage configurable shortcut in extension (#54)
 - f0c6ba4 feat(#47): add persistent configuration foundation (#52)

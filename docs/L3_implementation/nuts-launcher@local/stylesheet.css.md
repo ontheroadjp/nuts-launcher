@@ -27,5 +27,6 @@
 
 ## 変更履歴（git log より自動生成）
 
+- be1920b feat(#61): add flat light and dark launcher themes
 - f2d2058 style(#5): set icon color to white for system action visibility
 - fd357fc feat(#1): implement nuts-launcher@local GNOME Shell extension

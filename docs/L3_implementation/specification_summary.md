@@ -78,7 +78,8 @@ export default class NutsLauncherExtension extends Extension {
 - 各行にアイコン（St.Icon）とアイテム名を表示
 - 選択中の行が視覚的に区別できること
 - ランチャーの外側をクリックすると閉じる
-- 設定 UI とテーマ切替は未実装
+- `general.theme` でライト／ダークを選択し、再有効化で反映する。既定値および無効値は dark。設定 UI は未実装
+- 検索入力欄のテーマ由来フォーカス影を抑止する
 - システムアクションと接続中デバイスの eject は検索文字列に一致した場合に表示する
 - 通常の検索モードでは入力後に有効な Web Search、Amazon Search、YouTube Search、GitHub Search、Docker Hub Search、Open URL を表示する。URL 入力モードでは Open URL を表示する
 - HTTP / HTTPS URL は Open URL として先頭に表示する
@@ -222,5 +223,5 @@ FepSwitcher.SwitchToUs() を呼んだ後、`sleep 0.05` を挟んで NutsLaunche
 - `org.gnome.Shell.Eval` 利用
 - GNOME Search Provider integration
 - ファイル検索
-- 設定画面 / テーマ切替
+- 設定画面
 - fuzzy search / 使用頻度学習 / 最近使ったアプリ履歴
