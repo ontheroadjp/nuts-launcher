@@ -95,7 +95,7 @@ root の `captured-event` はボタン押下の座標を root の表示領域と
 
 通常検索でクエリが空の場合は結果を表示しない。クエリがある場合はアプリと `systemItems` の一致に加え、Web Search、Amazon Search、YouTube Search、GitHub Search、Docker Hub Search、Open URL を表示する。一致する候補は完全一致、先頭一致、部分一致の順に並び、同順位は元の順序を保つ。一致しない検索項目と Open URL も表示枠を確保する。専用検索モードでは選択した項目のみ表示する。
 
-通常検索で入力が `=` から始まると計算モードになり、他の検索候補を表示しない。有効な四則演算式の結果を表示し、選択するとクリップボードにコピーする。整数部分が 4 桁以上の結果は、その下にカンマ区切りの候補も表示する。続いて入力式と結果を連結した候補を表示し、式または結果に 4 桁以上の整数部分があればカンマ区切り版も表示する。式付き候補では `*` と `/` を `×` と `÷` で表示する。各候補は選択した形式でコピーする。小数、符号、括弧と演算子の優先順位に対応する。式は専用パーサーで処理し、任意の JavaScript は実行しない。不完全な式、ゼロ除算、非有限の結果では候補を表示しない。入力長は 512 文字、入れ子は 100 段階までに制限する。
+通常検索で入力が `=` から始まると計算モードになり、他の検索候補を表示しない。有効な四則演算式の結果を先頭に表示し、表示どおりクリップボードにコピーする。モード指定の `=` 直後の空白は式の候補から除く。整数部分が 4 桁以上の結果は、その下にカンマ区切りの候補も表示する。続いて入力式と結果を連結した候補と、演算子と等号の両側に空白を入れた候補を表示し、式または結果に 4 桁以上の整数部分があればカンマ区切り版も表示する。単項符号は数値に付けたままとする。式付き候補では `*` と `/` を `×` と `÷` で表示する。各候補は選択した形式でコピーする。小数、符号、括弧と演算子の優先順位に対応する。式は専用パーサーで処理し、任意の JavaScript は実行しない。不完全な式、ゼロ除算、非有限の結果では候補を表示しない。入力長は 512 文字、入れ子は 100 段階までに制限する。
 
 根拠コード: `nuts-launcher@local/extension.js:27-89`, `nuts-launcher@local/extension.js:652-673`
 
@@ -217,7 +217,8 @@ DBus `Show()` 直後に keyboard grab を取ると、呼び出し元 terminal/tm
 
 ## 変更履歴（git log より自動生成）
 
-- 5f7f81e feat(#63): require explicit calculation mode
+- 35ce9b7 feat(#65): improve calculator result formatting
+- 0a7de47 feat(#63): require explicit calculation mode (#64)
 - a32d415 feat(#61): add flat light and dark launcher themes (#62)
 - 62edb8f fix(#59): refresh apps and harden drive removal (#60)
 - c87ec92 fix: handle ctrl enter for new windows
@@ -226,4 +227,3 @@ DBus `Show()` 直後に keyboard grab を取ると、呼び出し元 terminal/tm
 - 63073b4 feat(#53): manage configurable shortcut in extension (#54)
 - f0c6ba4 feat(#47): add persistent configuration foundation (#52)
 - f4f87cc fix(#50): rank results and improve open URL action (#51)
-- 63fedb0 feat(#41): add YouTube search (#42)

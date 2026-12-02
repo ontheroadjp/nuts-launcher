@@ -270,7 +270,7 @@ test('calculator requires a leading equals sign', () => {
     launcher._updateResults('=');
     assert.equal(launcher._filteredApps.length, 0);
     launcher._updateResults('=1+2');
-    assert.equal(launcher._filteredApps[0].displayName, '= 3');
+    assert.equal(launcher._filteredApps[0].displayName, '3');
 });
 
 test('calculator respects precedence, parentheses, signs and decimals', () => {
@@ -278,7 +278,7 @@ test('calculator respects precedence, parentheses, signs and decimals', () => {
     for (const [query, expected] of [['1+2*3', '7'], ['(1+2)*3', '9'],
         ['-2.5 + .5', '-2'], ['8/2/2', '2']]) {
         launcher._updateResults('=' + query);
-        assert.equal(launcher._filteredApps[0].displayName, `= ${expected}`);
+        assert.equal(launcher._filteredApps[0].displayName, expected);
     }
 });
 
@@ -302,15 +302,15 @@ test('calculator adds a selectable comma-separated result for four or more integ
         ['1234567+0', '1234567', '1,234,567'],
     ]) {
         launcher._updateResults('=' + query);
-        assert.equal(launcher._filteredApps[0].displayName, `= ${plain}`);
-        assert.equal(launcher._filteredApps[1].displayName, `= ${grouped}`);
+        assert.equal(launcher._filteredApps[0].displayName, plain);
+        assert.equal(launcher._filteredApps[1].displayName, grouped);
         launcher._selectedIndex = 1;
         launcher._launchSelected();
         assert.equal(copies.at(-1), grouped);
     }
     launcher._updateResults('=999+0');
     assert.equal(launcher._filteredApps[1].displayName, '999+0=999');
-    assert.equal(launcher._filteredApps.length, 2);
+    assert.equal(launcher._filteredApps.length, 3);
 });
 
 test('calculator displays and copies plain and grouped equations', () => {
@@ -320,21 +320,32 @@ test('calculator displays and copies plain and grouped equations', () => {
     context.St.Clipboard = { get_default: () => ({ set_text: (_type, value) => copies.push(value) }) };
     launcher._hide = () => {};
     launcher._updateResults('=1234+456');
-    assert.deepEqual(Array.from(launcher._filteredApps.slice(0, 4), item => item.displayName),
-        ['= 1690', '= 1,690', '1234+456=1690', '1,234+456=1,690']);
-    launcher._selectedIndex = 3;
+    assert.deepEqual(Array.from(launcher._filteredApps.slice(0, 5), item => item.displayName),
+        ['1690', '1,690', '1234+456=1690', '1234 + 456 = 1690', '1,234+456=1,690']);
+    launcher._selectedIndex = 4;
     launcher._launchSelected();
     assert.equal(copies[0], '1,234+456=1,690');
     launcher._updateResults('=1234-1234');
     assert.equal(launcher._filteredApps[1].displayName, '1234-1234=0');
-    assert.equal(launcher._filteredApps[2].displayName, '1,234-1,234=0');
+    assert.equal(launcher._filteredApps[3].displayName, '1,234-1,234=0');
     launcher._updateResults('=123+456');
     assert.equal(launcher._filteredApps[1].displayName, '123+456=579');
-    assert.equal(launcher._filteredApps.length, 2);
+    assert.equal(launcher._filteredApps.length, 3);
+    launcher._updateResults('=   1+2');
+    assert.deepEqual(Array.from(launcher._filteredApps, item => item.displayName),
+        ['3', '1+2=3', '1 + 2 = 3']);
+    launcher._selectedIndex = 2;
+    launcher._launchSelected();
+    assert.equal(copies.at(-1), '1 + 2 = 3');
+    launcher._selectedIndex = 1;
+    launcher._launchSelected();
+    assert.equal(copies.at(-1), '1+2=3');
+    launcher._updateResults('=  (-2+3)*4');
+    assert.equal(launcher._filteredApps[2].displayName, '(-2 + 3) × 4 = 4');
     launcher._updateResults('=1234*2/4');
     assert.equal(launcher._filteredApps[1].displayName, '1234×2÷4=617');
-    assert.equal(launcher._filteredApps[2].displayName, '1,234×2÷4=617');
-    launcher._selectedIndex = 2;
+    assert.equal(launcher._filteredApps[3].displayName, '1,234×2÷4=617');
+    launcher._selectedIndex = 3;
     launcher._launchSelected();
     assert.equal(copies.at(-1), '1,234×2÷4=617');
 });
@@ -349,13 +360,13 @@ test('calculator copies the result and preserves search modes and result limit',
         displayName: `=1+2 ${i}`, searchKey: `=1+2 ${i}`, desktopId: '',
     }));
     launcher._updateResults('=1+2');
-    assert.equal(launcher._filteredApps.length, 2);
+    assert.equal(launcher._filteredApps.length, 3);
     launcher._launchSelected();
     assert.deepEqual(calls, ['hide', ['clipboard', '3']]);
     launcher._apps = launcher._apps.map(app => ({ ...app, searchKey: '=1000+0' }));
     launcher._updateResults('=1000+0');
-    assert.equal(launcher._filteredApps.length, 4);
-    assert.equal(launcher._filteredApps[1].displayName, '= 1,000');
+    assert.equal(launcher._filteredApps.length, 5);
+    assert.equal(launcher._filteredApps[1].displayName, '1,000');
     assert.ok(!launcher._filteredApps.includes(launcher._webSearchItem));
     launcher._webSearchMode = true;
     launcher._updateResults('=1+2');
@@ -705,7 +716,7 @@ test('configured result limit is applied without dropping fallback actions', () 
     assert.equal(launcher._filteredApps.length, 8);
     assert.ok(launcher._filteredApps.includes(launcher._openUrlItem));
     launcher._updateResults('=1234*2');
-    assert.equal(launcher._filteredApps.length, 4);
+    assert.equal(launcher._filteredApps.length, 5);
     assert.ok(!launcher._filteredApps.includes(launcher._openUrlItem));
     launcher._config.maxResults = 15;
     launcher._updateResults('editor');

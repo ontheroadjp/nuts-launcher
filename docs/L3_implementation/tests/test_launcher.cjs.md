@@ -8,7 +8,7 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 実際の `extension.js` と `config.js` を読み込み、VM 内で GNOME API のスタブと組み合わせる。検索モードのテストは Amazon、YouTube、GitHub、Docker Hub の空欄時のトップページ起動、および検索語の URL エンコードを確認する。
 
-計算モードのテストは先頭の `=` による切り替え、他候補の非表示、無効な式、結果と式の表示・コピー、専用検索モードとの分離を確認する。根拠コード: `tests/test_launcher.cjs:264-365`。
+計算モードのテストは先頭の `=` による切り替え、他候補の非表示、無効な式、結果と式の表示・コピー、式の先頭の空白、空白付き式と単項符号、専用検索モードとの分離を確認する。根拠コード: `tests/test_launcher.cjs:264-365`。
 
 表示ごとのアプリ一覧の更新、取り外し不可のドライブの表示、操作時の可否確認および開始時・完了時のエラー処理も検証する。
 
@@ -22,7 +22,8 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 ## 変更履歴（git log より自動生成）
 
-- 5f7f81e feat(#63): require explicit calculation mode
+- 35ce9b7 feat(#65): improve calculator result formatting
+- 0a7de47 feat(#63): require explicit calculation mode (#64)
 - a32d415 feat(#61): add flat light and dark launcher themes (#62)
 - 62edb8f fix(#59): refresh apps and harden drive removal (#60)
 - d3c5a4c test: cover ctrl enter application launch
@@ -31,4 +32,3 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 - 8f5264b feat(#55): open search home pages from modes (#56)
 - 63073b4 feat(#53): manage configurable shortcut in extension (#54)
 - f0c6ba4 feat(#47): add persistent configuration foundation (#52)
-- f4f87cc fix(#50): rank results and improve open URL action (#51)
