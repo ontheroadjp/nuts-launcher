@@ -59,6 +59,8 @@ On first enable, the extension creates `nuts-launcher/config.json` under `XDG_CO
 
 Set `general.shortcut` to a GNOME accelerator such as `<Control><Shift>space` (the default), and set `general.switchInputOnLaunch` to `false` to skip the optional FepSwitcher call (default `true`). If FepSwitcher is unavailable, the launcher still opens. A shortcut that is invalid or already in use cannot be registered; check the GNOME notification and choose a different key. Disable and enable the extension to reload configuration changes. Invalid values use defaults; existing values are preserved when missing defaults are added.
 
+Set `general.theme` to `"dark"` (default) or `"light"` to select the launcher appearance. Disable and enable the extension to apply the change.
+
 ### DBus control
 
 The session bus service `org.gnome.Shell.Extensions.NutsLauncher` provides `Show`, `Hide`, and `Toggle`.
@@ -87,7 +89,7 @@ The tests stub GNOME APIs and other dependencies; testing in a GNOME Shell sessi
 - **Separation of responsibilities:** FepSwitcher handles FEP / IME switching; the extension provides launcher actions.
 - **Runs inside GNOME Shell:** The extension uses GJS and GNOME Shell APIs without external commands or npm. The installer and wrapper are shell scripts.
 - **Wayland support:** No X11-specific tools are used.
-- **Minimal scope:** No settings UI, theme switching, file search, or plugin system.
+- **Minimal scope:** No settings UI, file search, or plugin system; appearance is selected in the configuration file.
 - **Clean lifecycle:** `disable()` releases the DBus registration and bus name, disconnects signals, and destroys the UI.
 
 See [docs/L0_concept](docs/L0_concept/) and [docs/L3_implementation](docs/L3_implementation/) for design and implementation details.

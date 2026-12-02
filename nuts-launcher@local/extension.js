@@ -277,7 +277,7 @@ export default class NutsLauncherExtension extends Extension {
 
     _buildUI() {
         this._mainBox = new St.BoxLayout({
-            style_class: 'nuts-launcher-box',
+            style_class: `nuts-launcher-box nuts-launcher-${this._config.theme}`,
             vertical: true,
             reactive: true,
         });

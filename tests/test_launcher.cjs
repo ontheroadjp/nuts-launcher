@@ -75,6 +75,25 @@ test('entry activation launches after input processing and preserves control mod
     assert.deepEqual(launches, [true]);
 });
 
+test('launcher applies the configured theme to its root', () => {
+    for (const theme of ['dark', 'light']) {
+        const { launcher, Main, context } = fixture();
+        const boxes = [];
+        const text = { set_activatable() {}, connect() { return 1; } };
+        class Box {
+            constructor(options) { boxes.push(options); }
+            connect() {} add_child() {} hide() {}
+        }
+        class Entry { get_clutter_text() { return text; } }
+        context.St.BoxLayout = Box;
+        context.St.Entry = Entry;
+        Main.layoutManager.addTopChrome = () => {};
+        launcher._config.theme = theme;
+        launcher._buildUI();
+        assert.equal(boxes[0].style_class, `nuts-launcher-box nuts-launcher-${theme}`);
+    }
+});
+
 test('Ctrl+Enter closes the launcher and requests a new application window', () => {
     const { launcher, Clutter, Main, appSystem, context } = fixture();
     const handlers = {};
@@ -701,8 +720,10 @@ test('configuration persists, validates values, and preserves unknown fields', (
     assert.equal(first.maxResults, 10);
     assert.equal(first.shortcut, "<Control><Shift>space");
     assert.equal(first.switchInputOnLaunch, true);
+    assert.equal(first.theme, 'dark');
     const initial = JSON.parse(files.get('config/config.json'));
     assert.equal(initial.general.maxResults, 10);
+    assert.equal(initial.general.theme, 'dark');
     assert.deepEqual(Object.keys(initial.customSearch), ['openUrl', 'web', 'amazon', 'youtube', 'github', 'docker']);
     first.setMaxResults(15);
     assert.equal(new Config('config/config.json').maxResults, 15);
@@ -712,6 +733,7 @@ test('configuration persists, validates values, and preserves unknown fields', (
     const updated = JSON.parse(files.get('config/config.json'));
     assert.equal(updated.future, true);
     assert.equal(updated.general.maxResults, 12);
+    assert.equal(updated.general.theme, 'dark');
     assert.equal(updated.customSearch.web.enabled, true);
     assert.equal('maxResults' in updated, false);
     files.set('config/config.json', JSON.stringify({ maxResults: 14, searches: { web: { enabled: false } } }));
@@ -724,6 +746,10 @@ test('configuration persists, validates values, and preserves unknown fields', (
     assert.equal(savedMigration.customSearch.github.enabled, true);
     assert.equal(savedMigration.customSearch.docker.enabled, true);
     assert.equal('searches' in savedMigration, false);
+    for (const [value, expected] of [['light', 'light'], ['dark', 'dark'], ['system', 'dark'], [null, 'dark'], [true, 'dark']]) {
+        files.set('config/config.json', JSON.stringify({ general: { theme: value } }));
+        assert.equal(new Config('config/config.json').theme, expected);
+    }
     for (const value of [7, 101, 1.5, '10', null]) {
         files.set('config/config.json', JSON.stringify({ general: { maxResults: value } }));
         assert.equal(new Config('config/config.json').maxResults, 10);

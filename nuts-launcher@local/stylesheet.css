@@ -1,40 +1,62 @@
 /* Nuts Launcher */
 
 .nuts-launcher-box {
-    background-color: rgba(30, 30, 30, 0.92);
-    border-radius: 12px;
-    padding: 12px;
     width: 520px;
+    padding: 8px;
+    border-radius: 12px;
+}
+
+.nuts-launcher-dark {
+    background-color: rgba(30, 30, 30, 0.97);
     border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.nuts-launcher-light {
+    background-color: rgba(248, 248, 248, 0.98);
+    border: 1px solid rgba(0, 0, 0, 0.14);
+}
+
 .nuts-launcher-entry {
-    background-color: rgba(255, 255, 255, 0.08);
-    border-radius: 8px;
-    padding: 8px 12px;
-    font-size: 15px;
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    margin-bottom: 8px;
+    background-color: transparent;
+    border: 0;
+    border-radius: 0;
+    padding: 12px 14px;
+    margin-bottom: 6px;
+    font-size: 20px;
 }
 
 .nuts-launcher-entry:focus {
-    border-color: rgba(255, 255, 255, 0.35);
-    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: none !important;
+}
+
+.nuts-launcher-dark .nuts-launcher-entry,
+.nuts-launcher-dark .nuts-launcher-entry:focus {
+    color: white;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.nuts-launcher-light .nuts-launcher-entry,
+.nuts-launcher-light .nuts-launcher-entry:focus {
+    color: #202124;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.16);
 }
 
 .nuts-launcher-results {
-    padding: 0px;
+    padding: 0;
 }
 
 .nuts-launcher-row {
-    padding: 6px 8px;
+    padding: 8px 12px;
     border-radius: 6px;
-    spacing: 10px;
+    spacing: 12px;
 }
 
-.nuts-launcher-row:selected {
-    background-color: rgba(255, 255, 255, 0.18);
+.nuts-launcher-dark .nuts-launcher-row:selected {
+    background-color: rgba(255, 255, 255, 0.16);
+}
+
+.nuts-launcher-light .nuts-launcher-row:selected {
+    background-color: rgba(0, 0, 0, 0.10);
 }
 
 .nuts-launcher-icon {
@@ -42,7 +64,21 @@
     color: white;
 }
 
+/* Bundled search icons are white images, so give them contrast in light mode. */
+.nuts-launcher-light .nuts-launcher-icon {
+    background-color: #42464d;
+    border-radius: 5px;
+    padding: 3px;
+}
+
 .nuts-launcher-label {
     font-size: 14px;
+}
+
+.nuts-launcher-dark .nuts-launcher-label {
     color: rgba(255, 255, 255, 0.92);
+}
+
+.nuts-launcher-light .nuts-launcher-label {
+    color: #202124;
 }

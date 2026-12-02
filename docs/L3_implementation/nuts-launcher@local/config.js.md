@@ -12,6 +12,8 @@
 
 `general.shortcut` は GNOME アクセラレータ文字列（既定 `<Control><Shift>space`）、`general.switchInputOnLaunch` は FepSwitcher 連携の有無（既定 true）。既存設定には不足項目を追加する。根拠コード: `nuts-launcher@local/config.js:45-68`, `nuts-launcher@local/config.js:112-120`。
 
+`general.theme` は `dark` または `light` を選択する。欠落時は既存設定を保持して `dark` を補い、無効値も `dark` として扱う。根拠コード: `nuts-launcher@local/config.js:7`, `nuts-launcher@local/config.js:65-68`, `nuts-launcher@local/config.js:125-128`。
+
 ## 統合と制限
 
 `extension.js` が有効化時に生成し、検索結果の上限として参照する。実行中の設定ファイル変更は自動監視しないため、反映には extension の再有効化が必要。根拠コード: `nuts-launcher@local/extension.js:90-92`, `nuts-launcher@local/extension.js:564-566`。
@@ -20,6 +22,7 @@
 
 ## 変更履歴（git log より自動生成）
 
-- fad84ac feat(#57): add GitHub and Docker Hub search
+- be1920b feat(#61): add flat light and dark launcher themes
+- f67f578 feat(#57): add GitHub and Docker Hub search (#58)
 - 63073b4 feat(#53): manage configurable shortcut in extension (#54)
 - f0c6ba4 feat(#47): add persistent configuration foundation (#52)

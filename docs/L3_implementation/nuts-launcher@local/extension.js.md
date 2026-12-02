@@ -57,6 +57,8 @@ disable()
 
 UI は `St.BoxLayout` の root、`St.Entry`、結果一覧用 `St.BoxLayout` で構成する。検索入力の `text-changed` とキー操作の `key-press-event` は entry の `ClutterText` に接続する。
 
+root には設定されたテーマに応じて `nuts-launcher-dark` または `nuts-launcher-light` クラスを付ける。設定は有効化時に読み込むため、切り替えには拡張の再有効化が必要。根拠コード: `nuts-launcher@local/extension.js:91-92`, `nuts-launcher@local/extension.js:278-283`。
+
 root の `captured-event` はボタン押下の座標を root の表示領域と比較する。外側なら `_hide()` で閉じて modal grab を解放し、内側ならイベントを通常どおり伝播する。handler は root の破棄時に解放される。
 
 キー操作は entry の `key-press-event` に限定し、global stage の `captured-event` は使わない。global stage handler は cleanup 失敗時に Shell 全体へ残るリスクがあるため。
@@ -215,7 +217,8 @@ DBus `Show()` 直後に keyboard grab を取ると、呼び出し元 terminal/tm
 
 ## 変更履歴（git log より自動生成）
 
-- e42a0ef fix(#59): refresh apps and harden drive removal
+- be1920b feat(#61): add flat light and dark launcher themes
+- 62edb8f fix(#59): refresh apps and harden drive removal (#60)
 - c87ec92 fix: handle ctrl enter for new windows
 - f67f578 feat(#57): add GitHub and Docker Hub search (#58)
 - 8f5264b feat(#55): open search home pages from modes (#56)
@@ -224,4 +227,3 @@ DBus `Show()` 直後に keyboard grab を取ると、呼び出し元 terminal/tm
 - f4f87cc fix(#50): rank results and improve open URL action (#51)
 - 63fedb0 feat(#41): add YouTube search (#42)
 - ffbd738 feat(#39): add Amazon search (#40)
-- 6d07b24 fix(#37): request browser activation for web links (#38)
