@@ -22,7 +22,8 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 ## 変更履歴（git log より自動生成）
 
-- be1920b feat(#61): add flat light and dark launcher themes
+- 5f7f81e feat(#63): require explicit calculation mode
+- a32d415 feat(#61): add flat light and dark launcher themes (#62)
 - 62edb8f fix(#59): refresh apps and harden drive removal (#60)
 - d3c5a4c test: cover ctrl enter application launch
 - c87ec92 fix: handle ctrl enter for new windows
@@ -31,4 +32,3 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 - 63073b4 feat(#53): manage configurable shortcut in extension (#54)
 - f0c6ba4 feat(#47): add persistent configuration foundation (#52)
 - f4f87cc fix(#50): rank results and improve open URL action (#51)
-- 63fedb0 feat(#41): add YouTube search (#42)
