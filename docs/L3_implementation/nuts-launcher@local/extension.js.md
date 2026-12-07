@@ -215,6 +215,8 @@ DBus `Show()` 直後に keyboard grab を取ると、呼び出し元 terminal/tm
 - USB ハブ経由の HDD の再マウント・停止挙動は環境依存であり、実機確認が必要（関連 issue #12）。
 設定された検索項目の有効状態、名前、アイコン、キーワード、URL を適用する。アイコンはテーマ名または画像ファイルを指定できる。根拠コード: `nuts-launcher@local/extension.js:90-122`, `nuts-launcher@local/extension.js:149-155`, `nuts-launcher@local/extension.js:540-587`, `nuts-launcher@local/extension.js:773-818`。
 
+`enable()` は `config.links` から `_linkItems`（`displayName`、`searchKey`、`icon`、`url`）を作り、通常検索の候補に加える。選択すると `url` を既定ブラウザで開く。
+
 ## 変更履歴（git log より自動生成）
 
 - 35ce9b7 feat(#65): improve calculator result formatting

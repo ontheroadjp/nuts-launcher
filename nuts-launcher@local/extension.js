@@ -149,6 +149,12 @@ export default class NutsLauncherExtension extends Extension {
             searchKey: this._searchConfig.docker.keywords.join(' ').toLowerCase(),
             icon: this._makeSearchIcon(this._searchConfig.docker.icon),
         };
+        this._linkItems = this._config.links.map(link => ({
+            displayName: link.displayName,
+            searchKey: link.keywords.join(' ').toLowerCase(),
+            icon: this._makeSearchIcon(link.icon),
+            url: link.url,
+        }));
         this._apps = [];
         this._filteredApps = [];
         this._rows = [];
@@ -717,7 +723,7 @@ export default class NutsLauncherExtension extends Extension {
                 [this._dockerSearchItem, this._searchConfig.docker.enabled],
             ].filter(([, enabled]) => enabled).map(([item]) => item);
             const fallbackItems = [...searchItems, ...(this._searchConfig.openUrl.enabled ? [this._openUrlItem] : [])];
-            const candidates = [...searchItems, ...this._apps, ...systemItems,
+            const candidates = [...searchItems, ...(this._linkItems ?? []), ...this._apps, ...systemItems,
                 ...(this._searchConfig.openUrl.enabled ? [this._openUrlItem] : [])];
             const matchRank = item => {
                 const keys = [(item.displayName ?? '').toLowerCase().replace(/\.\.\.$/, ''),
@@ -840,7 +846,7 @@ export default class NutsLauncherExtension extends Extension {
             return;
 
         if (item.url) {
-            this._openUri(item.url, 'Open URL');
+            this._openUri(item.url, item.searchKey === undefined ? 'Open URL' : item.displayName);
             return;
         }
 

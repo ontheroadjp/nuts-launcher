@@ -6,6 +6,7 @@ Nuts Launcher is a GNOME Shell extension for launching applications, searching t
 
 - **Launch applications:** Search by part of an application name or desktop ID. Already-running applications are activated.
 - **Search the web:** Search Google, Amazon, YouTube, GitHub, or Docker Hub from the launcher, or enter a dedicated search mode.
+- **Open saved links:** Type a link's keyword (for example `gemini`) and press Enter to open its fixed URL in your browser. `gemini` opens https://gemini.google.com/app?hl=ja by default.
 - **Calculate:** Enter `=` followed by an arithmetic expression to see results and copy a selected result or equation.
 - **Open URLs:** Open HTTP and HTTPS addresses in your browser. In Open URL mode, HTTPS is assumed when the scheme is omitted.
 - **Control the system:** Search for Suspend, Log Out, Shut Down, or Restart.
@@ -56,6 +57,8 @@ gnome-extensions enable nuts-launcher@local
 ### Configuration
 
 On first enable, the extension creates `nuts-launcher/config.json` under `XDG_CONFIG_HOME` (or `~/.config` when unset). Edit `general.maxResults` to set the result limit (8–100, default 10). Under `customSearch`, the existing Open URL and search actions have an `enabled` flag and `icon`; the search actions also support `displayName`, `url` with a `{query}` placeholder, and a `keywords` array. The default YouTube keyword is `yt`. Icon values are GNOME icon names or image paths; relative paths are resolved against the extension directory. Arbitrary new search actions are not supported yet.
+
+Under `customLinks`, each entry (`enabled`, `displayName`, `url`, `keywords`, `icon`) is a fixed link shown when its name or a keyword matches the input; selecting it opens `url` in the default browser. The default `gemini` entry uses the Font Awesome `wand-magic-sparkles` icon (see `nuts-launcher@local/gemini-icon-license.txt`). Add your own entries by editing `config.json`; `url` must be HTTP(S) without whitespace, and invalid entries are ignored.
 
 Set `general.shortcut` to a GNOME accelerator such as `<Control><Shift>space` (the default), and set `general.switchInputOnLaunch` to `false` to skip the optional FepSwitcher call (default `true`). If FepSwitcher is unavailable, the launcher still opens. A shortcut that is invalid or already in use cannot be registered; check the GNOME notification and choose a different key. Disable and enable the extension to reload configuration changes. Invalid values use defaults; existing values are preserved when missing defaults are added.
 

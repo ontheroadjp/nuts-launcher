@@ -20,6 +20,8 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 スタブを用いたテストであり、GNOME Shell 上の UI やブラウザの実際の起動は実機での確認が必要。
 
+`customLinks` の既定値と補完、検証、`gemini` 入力での先頭表示とブラウザ起動も検証する。
+
 ## 変更履歴（git log より自動生成）
 
 - 35ce9b7 feat(#65): improve calculator result formatting

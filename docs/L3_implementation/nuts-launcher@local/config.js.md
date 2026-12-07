@@ -20,6 +20,8 @@
 
 設定は `general.maxResults` と `customSearch` に分ける。Open URL と既存の Web・Amazon・YouTube・GitHub・Docker Hub 検索について有効化とアイコンを設定でき、検索項目には表示名、検索 URL テンプレート、キーワードを指定できる。既定の YouTube キーワードは `yt`。既存形式の設定は値を保って移行し、不足項目を補う。検索 URL の `{query}` は URL エンコードされた入力に置換される。根拠コード: `nuts-launcher@local/config.js:6-13`, `nuts-launcher@local/config.js:44-95`, `nuts-launcher@local/config.js:103-122`。
 
+`customLinks` は固定 URL のリンク項目（`enabled`、`displayName`、`url`、`keywords`、`icon`）を定義する。既定は `gemini`（`https://gemini.google.com/app?hl=ja`、キーワード `gemini`、アイコン `gemini.svg`）。不足する既定項目と欄は補完し、ユーザー追加の項目は保持する。`links` ゲッターは無効化、HTTP(S) 以外・空白を含む URL、不正な項目を除外し、表示名とキーワードの欠落時はキー名を使う。
+
 ## 変更履歴（git log より自動生成）
 
 - be1920b feat(#61): add flat light and dark launcher themes
