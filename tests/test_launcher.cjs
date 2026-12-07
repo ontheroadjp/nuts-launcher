@@ -894,3 +894,57 @@ test('shortcut opens when FepSwitcher is unavailable and does not open after dis
     callback({ call_finish: () => { throw Error('cancelled'); } }, {});
     assert.deepEqual(calls, ['show']);
 });
+
+function loadConfig(stored) {
+    const written = [];
+    const GLib = { FileTest: { EXISTS: 1 }, get_user_config_dir: () => '/cfg',
+        build_filenamev: parts => parts.join('/'), path_get_dirname: () => '/cfg',
+        file_test: () => stored !== undefined, mkdir_with_parents: () => 0,
+        file_get_contents: () => [true, new TextEncoder().encode(JSON.stringify(stored))],
+        file_set_contents: (_path, text) => { written.push(JSON.parse(text)); return true; } };
+    const configSource = fs.readFileSync(path.join(__dirname, '../nuts-launcher@local/config.js'), 'utf8')
+        .replace(/^import .*;\s*$/gm, '').replace('export class Config', 'class Config');
+    const Config = vm.runInNewContext(`${configSource}\nConfig`, { GLib, console, TextDecoder, JSON, Object });
+    return { config: new Config('/cfg/config.json'), written };
+}
+
+test('config provides a default gemini link and completes existing configuration', () => {
+    const fresh = loadConfig(undefined);
+    assert.equal(fresh.written[0].customLinks.gemini.url, 'https://gemini.google.com/app?hl=ja');
+    const { config, written } = loadConfig({ general: { maxResults: 10 } });
+    assert.equal(written.length, 1);
+    assert.equal(written[0].customLinks.gemini.icon, 'gemini.svg');
+    const links = config.links;
+    assert.equal(links.length, 1);
+    assert.equal(links[0].displayName, 'Gemini');
+    assert.equal(links[0].url, 'https://gemini.google.com/app?hl=ja');
+    assert.deepEqual([...links[0].keywords], ['gemini']);
+});
+
+test('config validates custom links and honors enabled and user entries', () => {
+    const { config } = loadConfig({ customLinks: {
+        gemini: { enabled: false },
+        bad: { url: 'ftp://example.com' },
+        spaced: { url: 'https://example.com/a b' },
+        mine: { url: 'https://example.com/', keywords: ['ex', 3] },
+    } });
+    const links = config.links;
+    assert.deepEqual([...links.map(link => link.displayName)], ['mine']);
+    assert.deepEqual([...links[0].keywords], ['mine']);
+    assert.equal(links[0].icon, 'web-browser-symbolic');
+});
+
+test('typing gemini lists the Gemini link first and opens it in the browser', () => {
+    const { launcher, Gio } = fixture();
+    const calls = [];
+    launcher._linkItems = [{ displayName: 'Gemini', searchKey: 'gemini', icon: 'gemini.svg',
+        url: 'https://gemini.google.com/app?hl=ja' }];
+    launcher._entry = { get_text: () => 'gemini', set_text: () => {}, grab_key_focus: () => {} };
+    launcher._hide = () => calls.push('hide');
+    Gio.AppInfo.launch_default_for_uri = uri => calls.push(uri);
+    launcher._updateResults('gemini');
+    assert.equal(launcher._filteredApps[0], launcher._linkItems[0]);
+    launcher._selectedIndex = 0;
+    launcher._launchSelected();
+    assert.deepEqual(calls, ['hide', 'https://gemini.google.com/app?hl=ja']);
+});

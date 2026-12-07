@@ -14,6 +14,11 @@ const DEFAULT_SEARCHES = {
     docker: { enabled: true, displayName: 'Docker Hub Search...', icon: 'docker.svg', url: 'https://hub.docker.com/search?q={query}', keywords: [] },
 };
 
+const DEFAULT_LINKS = {
+    gemini: { enabled: true, displayName: 'Gemini', icon: 'gemini.svg', url: 'https://gemini.google.com/app?hl=ja', keywords: ['gemini'] },
+};
+const DEFAULT_LINK_ICON = 'web-browser-symbolic';
+
 export class Config {
     constructor(path = GLib.build_filenamev([GLib.get_user_config_dir(), 'nuts-launcher', 'config.json'])) {
         this._path = path;
@@ -25,7 +30,7 @@ export class Config {
         this._values = {};
         if (!GLib.file_test(this._path, GLib.FileTest.EXISTS)) {
             try {
-                this._write({ general: { maxResults: DEFAULT_MAX_RESULTS, shortcut: DEFAULT_SHORTCUT, switchInputOnLaunch: true, theme: DEFAULT_THEME }, customSearch: DEFAULT_SEARCHES });
+                this._write({ general: { maxResults: DEFAULT_MAX_RESULTS, shortcut: DEFAULT_SHORTCUT, switchInputOnLaunch: true, theme: DEFAULT_THEME }, customSearch: DEFAULT_SEARCHES, customLinks: DEFAULT_LINKS });
             } catch (error) {
                 console.error('NutsLauncher: could not initialize configuration:', error);
             }
@@ -96,6 +101,28 @@ export class Config {
                 }
             }
         }
+        if (!Object.hasOwn(values, 'customLinks')) {
+            values.customLinks = DEFAULT_LINKS;
+            changed = true;
+        } else if (values.customLinks && typeof values.customLinks === 'object' && !Array.isArray(values.customLinks)) {
+            values.customLinks = { ...values.customLinks };
+            for (const [key, defaults] of Object.entries(DEFAULT_LINKS)) {
+                if (!Object.hasOwn(values.customLinks, key)) {
+                    values.customLinks[key] = defaults;
+                    changed = true;
+                } else if (values.customLinks[key] && typeof values.customLinks[key] === 'object' &&
+                    !Array.isArray(values.customLinks[key])) {
+                    const entry = { ...values.customLinks[key] };
+                    for (const [field, defaultValue] of Object.entries(defaults)) {
+                        if (!Object.hasOwn(entry, field)) {
+                            entry[field] = defaultValue;
+                            changed = true;
+                        }
+                    }
+                    values.customLinks[key] = entry;
+                }
+            }
+        }
         if (changed) {
             this._values = values;
             try {
@@ -146,6 +173,28 @@ export class Config {
             }
             return [key, result];
         }));
+    }
+
+    get links() {
+        const stored = this._values.customLinks;
+        const links = stored && typeof stored === 'object' && !Array.isArray(stored) ? stored : {};
+        const result = [];
+        for (const [key, entry] of Object.entries(links)) {
+            if (!entry || typeof entry !== 'object' || Array.isArray(entry) || entry.enabled === false)
+                continue;
+            if (typeof entry.url !== 'string' || !/^https?:\/\//i.test(entry.url) || /\s/.test(entry.url))
+                continue;
+            const defaults = DEFAULT_LINKS[key];
+            result.push({
+                displayName: typeof entry.displayName === 'string' && entry.displayName.trim()
+                    ? entry.displayName : defaults?.displayName ?? key,
+                url: entry.url,
+                icon: typeof entry.icon === 'string' && entry.icon.trim() ? entry.icon : defaults?.icon ?? DEFAULT_LINK_ICON,
+                keywords: Array.isArray(entry.keywords) && entry.keywords.every(word =>
+                    typeof word === 'string' && word.trim()) ? entry.keywords : defaults?.keywords ?? [key],
+            });
+        }
+        return result;
     }
 
     setMaxResults(value) {
