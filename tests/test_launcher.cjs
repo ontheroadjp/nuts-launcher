@@ -911,14 +911,18 @@ function loadConfig(stored) {
 test('config provides a default gemini link and completes existing configuration', () => {
     const fresh = loadConfig(undefined);
     assert.equal(fresh.written[0].customLinks.gemini.url, 'https://gemini.google.com/app?hl=ja');
+    assert.equal(fresh.written[0].customLinks.chatgpt.url, 'https://chatgpt.com/');
     const { config, written } = loadConfig({ general: { maxResults: 10 } });
     assert.equal(written.length, 1);
     assert.equal(written[0].customLinks.gemini.icon, 'gemini.svg');
     const links = config.links;
-    assert.equal(links.length, 1);
+    assert.equal(links.length, 2);
     assert.equal(links[0].displayName, 'Gemini');
     assert.equal(links[0].url, 'https://gemini.google.com/app?hl=ja');
     assert.deepEqual([...links[0].keywords], ['gemini']);
+    assert.equal(links[1].displayName, 'ChatGPT');
+    assert.equal(links[1].url, 'https://chatgpt.com/');
+    assert.deepEqual([...links[1].keywords], ['chatgpt']);
 });
 
 test('config validates custom links and honors enabled and user entries', () => {
@@ -929,9 +933,31 @@ test('config validates custom links and honors enabled and user entries', () => 
         mine: { url: 'https://example.com/', keywords: ['ex', 3] },
     } });
     const links = config.links;
-    assert.deepEqual([...links.map(link => link.displayName)], ['mine']);
+    assert.deepEqual([...links.map(link => link.displayName)], ['mine', 'ChatGPT']);
     assert.deepEqual([...links[0].keywords], ['mine']);
     assert.equal(links[0].icon, 'web-browser-symbolic');
+});
+
+test('config preserves an existing ChatGPT link customization', () => {
+    const { config } = loadConfig({ customLinks: {
+        chatgpt: { enabled: false, url: 'https://chatgpt.com/' },
+    } });
+    assert.deepEqual([...config.links.map(link => link.displayName)], ['Gemini']);
+});
+
+test('typing chatgpt lists the ChatGPT link first and opens it in the browser', () => {
+    const { launcher, Gio } = fixture();
+    const calls = [];
+    launcher._linkItems = [{ displayName: 'ChatGPT', searchKey: 'chatgpt', icon: 'web-browser-symbolic',
+        url: 'https://chatgpt.com/' }];
+    launcher._entry = { get_text: () => 'chatgpt', set_text: () => {}, grab_key_focus: () => {} };
+    launcher._hide = () => calls.push('hide');
+    Gio.AppInfo.launch_default_for_uri = uri => calls.push(uri);
+    launcher._updateResults('chatgpt');
+    assert.equal(launcher._filteredApps[0], launcher._linkItems[0]);
+    launcher._selectedIndex = 0;
+    launcher._launchSelected();
+    assert.deepEqual(calls, ['hide', 'https://chatgpt.com/']);
 });
 
 test('typing gemini lists the Gemini link first and opens it in the browser', () => {

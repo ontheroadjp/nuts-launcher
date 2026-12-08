@@ -22,6 +22,8 @@
 
 `customLinks` は固定 URL のリンク項目（`enabled`、`displayName`、`url`、`keywords`、`icon`）を定義する。既定は `gemini`（`https://gemini.google.com/app?hl=ja`、キーワード `gemini`、アイコン `gemini.svg`）。不足する既定項目と欄は補完し、ユーザー追加の項目は保持する。`links` ゲッターは無効化、HTTP(S) 以外・空白を含む URL、不正な項目を除外し、表示名とキーワードの欠落時はキー名を使う。
 
+既定の `chatgpt` は `https://chatgpt.com/` を開き、キーワード `chatgpt` と `web-browser-symbolic` アイコンを使う。根拠コード: `nuts-launcher@local/config.js:17-21`。
+
 ## 変更履歴（git log より自動生成）
 
 - be1920b feat(#61): add flat light and dark launcher themes
