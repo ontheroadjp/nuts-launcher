@@ -24,7 +24,9 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 ## 変更履歴（git log より自動生成）
 
-- 35ce9b7 feat(#65): improve calculator result formatting
+- 28b8257 feat(#69): add default ChatGPT link
+- ed9059e feat(#67): add configurable link items and a default Gemini link (#68)
+- ae736a1 feat(#65): improve calculator result formatting (#66)
 - 0a7de47 feat(#63): require explicit calculation mode (#64)
 - a32d415 feat(#61): add flat light and dark launcher themes (#62)
 - 62edb8f fix(#59): refresh apps and harden drive removal (#60)
@@ -32,5 +34,3 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 - c87ec92 fix: handle ctrl enter for new windows
 - f67f578 feat(#57): add GitHub and Docker Hub search (#58)
 - 8f5264b feat(#55): open search home pages from modes (#56)
-- 63073b4 feat(#53): manage configurable shortcut in extension (#54)
-- f0c6ba4 feat(#47): add persistent configuration foundation (#52)
