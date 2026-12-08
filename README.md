@@ -6,7 +6,7 @@ Nuts Launcher is a GNOME Shell extension for launching applications, searching t
 
 - **Launch applications:** Search by part of an application name or desktop ID. Already-running applications are activated.
 - **Search the web:** Search Google, Amazon, YouTube, GitHub, or Docker Hub from the launcher, or enter a dedicated search mode.
-- **Open saved links:** Type a link's keyword (for example `gemini`) and press Enter to open its fixed URL in your browser. `gemini` opens https://gemini.google.com/app?hl=ja by default.
+- **Open saved links:** Type a link's keyword (for example `gemini` or `chatgpt`) and press Enter to open its fixed URL in your browser. `gemini` opens https://gemini.google.com/app?hl=ja and `chatgpt` opens https://chatgpt.com/ by default.
 - **Calculate:** Enter `=` followed by an arithmetic expression to see results and copy a selected result or equation.
 - **Open URLs:** Open HTTP and HTTPS addresses in your browser. In Open URL mode, HTTPS is assumed when the scheme is omitted.
 - **Control the system:** Search for Suspend, Log Out, Shut Down, or Restart.

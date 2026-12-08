@@ -16,6 +16,7 @@ const DEFAULT_SEARCHES = {
 
 const DEFAULT_LINKS = {
     gemini: { enabled: true, displayName: 'Gemini', icon: 'gemini.svg', url: 'https://gemini.google.com/app?hl=ja', keywords: ['gemini'] },
+    chatgpt: { enabled: true, displayName: 'ChatGPT', icon: 'web-browser-symbolic', url: 'https://chatgpt.com/', keywords: ['chatgpt'] },
 };
 const DEFAULT_LINK_ICON = 'web-browser-symbolic';
 
