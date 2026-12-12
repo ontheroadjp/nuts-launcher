@@ -24,6 +24,7 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 ## 変更履歴（git log より自動生成）
 
+- b845d31 feat(#71): add default ChatGPT Dots link
 - 28b8257 feat(#69): add default ChatGPT link
 - ed9059e feat(#67): add configurable link items and a default Gemini link (#68)
 - ae736a1 feat(#65): improve calculator result formatting (#66)

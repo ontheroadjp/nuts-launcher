@@ -26,6 +26,7 @@
 
 ## 変更履歴（git log より自動生成）
 
+- b845d31 feat(#71): add default ChatGPT Dots link
 - 28b8257 feat(#69): add default ChatGPT link
 - ed9059e feat(#67): add configurable link items and a default Gemini link (#68)
 - a32d415 feat(#61): add flat light and dark launcher themes (#62)
