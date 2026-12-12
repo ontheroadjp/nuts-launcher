@@ -920,7 +920,7 @@ test('config provides default links and completes existing configuration', () =>
     const links = config.links;
     assert.equal(links.length, 3);
     assert.equal(links[2].displayName, 'ChatGPT Dots');
-    assert.deepEqual([...links[2].keywords], ['dots', 'chatgpt dots']);
+    assert.deepEqual([...links[2].keywords], ['dots']);
     assert.equal(links[0].displayName, 'Gemini');
     assert.equal(links[0].url, 'https://gemini.google.com/app?hl=ja');
     assert.deepEqual([...links[0].keywords], ['gemini']);
@@ -954,6 +954,7 @@ test('config preserves existing ChatGPT and ChatGPT Dots customizations', () => 
 test('ChatGPT and ChatGPT Dots queries rank and open the corresponding default links', () => {
     const { launcher, Gio } = fixture();
     const { config } = loadConfig({});
+    launcher._apps = [{ displayName: 'Dots', desktopId: 'dots.desktop' }];
     const calls = [];
     launcher._linkItems = config.links.map(link => ({
         ...link,
