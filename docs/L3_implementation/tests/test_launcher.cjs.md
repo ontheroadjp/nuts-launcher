@@ -20,10 +20,11 @@ GNOME Shell の依存 API をスタブ化し、extension の検索、起動、�
 
 スタブを用いたテストであり、GNOME Shell 上の UI やブラウザの実際の起動は実機での確認が必要。
 
-`customLinks` の既定値と補完、検証、`gemini` と `chatgpt` の入力での先頭表示とブラウザ起動も検証する。
+`customLinks` の既定値と補完、検証、`gemini`、`chatgpt`、`chatgpt dots`、`dots` の入力での先頭表示とブラウザ起動も検証する。
 
 ## 変更履歴（git log より自動生成）
 
+- b845d31 feat(#71): add default ChatGPT Dots link
 - 28b8257 feat(#69): add default ChatGPT link
 - ed9059e feat(#67): add configurable link items and a default Gemini link (#68)
 - ae736a1 feat(#65): improve calculator result formatting (#66)

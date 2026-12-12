@@ -22,10 +22,11 @@
 
 `customLinks` は固定 URL のリンク項目（`enabled`、`displayName`、`url`、`keywords`、`icon`）を定義する。既定は `gemini`（`https://gemini.google.com/app?hl=ja`、キーワード `gemini`、アイコン `gemini.svg`）。不足する既定項目と欄は補完し、ユーザー追加の項目は保持する。`links` ゲッターは無効化、HTTP(S) 以外・空白を含む URL、不正な項目を除外し、表示名とキーワードの欠落時はキー名を使う。
 
-既定の `chatgpt` は `https://chatgpt.com/` を開き、キーワード `chatgpt` と `web-browser-symbolic` アイコンを使う。根拠コード: `nuts-launcher@local/config.js:17-21`。
+既定の `chatgpt` は `https://chatgpt.com/` を開き、キーワード `chatgpt` と `web-browser-symbolic` アイコンを使う。既定の `chatgptDots` は `https://chatgpt.com/dots` を開き、キーワード `dots` と同じアイコンを使い、表示名でも検索できる。根拠コード: `nuts-launcher@local/config.js:17-22`。
 
 ## 変更履歴（git log より自動生成）
 
+- b845d31 feat(#71): add default ChatGPT Dots link
 - 28b8257 feat(#69): add default ChatGPT link
 - ed9059e feat(#67): add configurable link items and a default Gemini link (#68)
 - a32d415 feat(#61): add flat light and dark launcher themes (#62)
