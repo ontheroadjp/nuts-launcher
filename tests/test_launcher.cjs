@@ -908,15 +908,19 @@ function loadConfig(stored) {
     return { config: new Config('/cfg/config.json'), written };
 }
 
-test('config provides a default gemini link and completes existing configuration', () => {
+test('config provides default links and completes existing configuration', () => {
     const fresh = loadConfig(undefined);
     assert.equal(fresh.written[0].customLinks.gemini.url, 'https://gemini.google.com/app?hl=ja');
     assert.equal(fresh.written[0].customLinks.chatgpt.url, 'https://chatgpt.com/');
+    assert.equal(fresh.written[0].customLinks.chatgptDots.url, 'https://chatgpt.com/dots');
     const { config, written } = loadConfig({ general: { maxResults: 10 } });
     assert.equal(written.length, 1);
+    assert.equal(written[0].customLinks.chatgptDots.url, 'https://chatgpt.com/dots');
     assert.equal(written[0].customLinks.gemini.icon, 'gemini.svg');
     const links = config.links;
-    assert.equal(links.length, 2);
+    assert.equal(links.length, 3);
+    assert.equal(links[2].displayName, 'ChatGPT Dots');
+    assert.deepEqual([...links[2].keywords], ['dots', 'chatgpt dots']);
     assert.equal(links[0].displayName, 'Gemini');
     assert.equal(links[0].url, 'https://gemini.google.com/app?hl=ja');
     assert.deepEqual([...links[0].keywords], ['gemini']);
@@ -933,31 +937,43 @@ test('config validates custom links and honors enabled and user entries', () => 
         mine: { url: 'https://example.com/', keywords: ['ex', 3] },
     } });
     const links = config.links;
-    assert.deepEqual([...links.map(link => link.displayName)], ['mine', 'ChatGPT']);
+    assert.deepEqual([...links.map(link => link.displayName)], ['mine', 'ChatGPT', 'ChatGPT Dots']);
     assert.deepEqual([...links[0].keywords], ['mine']);
     assert.equal(links[0].icon, 'web-browser-symbolic');
 });
 
-test('config preserves an existing ChatGPT link customization', () => {
+test('config preserves existing ChatGPT and ChatGPT Dots customizations', () => {
     const { config } = loadConfig({ customLinks: {
         chatgpt: { enabled: false, url: 'https://chatgpt.com/' },
+        chatgptDots: { url: 'https://example.com/dots' },
     } });
-    assert.deepEqual([...config.links.map(link => link.displayName)], ['Gemini']);
+    assert.deepEqual([...config.links.map(link => link.displayName)].sort(), ['ChatGPT Dots', 'Gemini']);
+    assert.equal(config.links.find(link => link.displayName === 'ChatGPT Dots').url, 'https://example.com/dots');
 });
 
-test('typing chatgpt lists the ChatGPT link first and opens it in the browser', () => {
+test('ChatGPT and ChatGPT Dots queries rank and open the corresponding default links', () => {
     const { launcher, Gio } = fixture();
+    const { config } = loadConfig({});
     const calls = [];
-    launcher._linkItems = [{ displayName: 'ChatGPT', searchKey: 'chatgpt', icon: 'web-browser-symbolic',
-        url: 'https://chatgpt.com/' }];
-    launcher._entry = { get_text: () => 'chatgpt', set_text: () => {}, grab_key_focus: () => {} };
+    launcher._linkItems = config.links.map(link => ({
+        ...link,
+        searchKey: link.keywords.join(' ').toLowerCase(),
+    }));
     launcher._hide = () => calls.push('hide');
     Gio.AppInfo.launch_default_for_uri = uri => calls.push(uri);
-    launcher._updateResults('chatgpt');
-    assert.equal(launcher._filteredApps[0], launcher._linkItems[0]);
-    launcher._selectedIndex = 0;
-    launcher._launchSelected();
-    assert.deepEqual(calls, ['hide', 'https://chatgpt.com/']);
+
+    for (const [query, url] of [
+        ['chatgpt', 'https://chatgpt.com/'],
+        ['chatgpt dots', 'https://chatgpt.com/dots'],
+        ['dots', 'https://chatgpt.com/dots'],
+    ]) {
+        launcher._entry = { get_text: () => query, set_text: () => {}, grab_key_focus: () => {} };
+        launcher._updateResults(query);
+        assert.equal(launcher._filteredApps[0].url, url);
+        launcher._selectedIndex = 0;
+        launcher._launchSelected();
+        assert.deepEqual(calls.splice(0), ['hide', url]);
+    }
 });
 
 test('typing gemini lists the Gemini link first and opens it in the browser', () => {
