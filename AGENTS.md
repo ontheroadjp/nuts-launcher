@@ -1,4 +1,4 @@
-# CLAUDE.md — Nuts Launcher
+# AGENTS.md — Nuts Launcher
 
 AI 運用の single source of truth。
 
