@@ -7,6 +7,6 @@
 - `scripts/trigger-nuts-launcher`: FepSwitcher と launcher を順に呼び出す（根拠: `scripts/trigger-nuts-launcher`）。
 - `tests/`: installer と launcher の自動テスト（根拠: `tests/test_install.py:1-10`, `tests/test_launcher.cjs:1-8`）。
 - `docs/`: 設計・開発・実装の記録。`.ai/repo.profile.json` はコマンドと主要 docs を示す。
-- `README.md`: インストールと利用手順。`CLAUDE.md`: AI 作業指示。`AGENTS.md` はその symlink。
+- `README.md`: インストールと利用手順。`AGENTS.md`: AI 作業指示の正本（通常ファイル）。
 
 トップレベルに `apps/` や `packages/` はなく、単一 extension の構成である。
